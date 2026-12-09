@@ -1,0 +1,51 @@
+# ============================================================
+# Windows Environment Manager — .gitignore
+# Principle: ignore machine-local/private data, keep templates,
+# generic scripts, and documentation public.
+# NOTE: git does not support trailing comments — keep comments on
+# their own lines.
+# ============================================================
+
+# --- Private system data (never commit) ---
+reports/
+backups/
+
+# --- Local config instances (templates stay public) ---
+config/cache-registry.yaml
+config/*.local.yaml
+config/*.local.json
+config/secrets.yaml
+
+# --- Credentials & environment ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.pfx.txt
+
+# --- Logs, temp, caches ---
+*.log
+*.tmp
+logs/
+tmp/
+temp/
+*.evtx
+
+# --- PowerShell artifacts ---
+*.ps1xml
+Transcript-*.txt
+PSTranscript/
+ModulesCache/
+
+# --- OS / editor artifacts ---
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.vscode/*.log
+.vscode/settings.json
+
+# --- Third-party tool runtime data (if ever vendored) ---
+vendor/*/state/
+vendor/*/.cache/
+
