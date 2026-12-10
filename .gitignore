@@ -9,6 +9,16 @@
 # --- Private system data (never commit) ---
 reports/
 backups/
+backup/
+quarantine/
+inventory/*.local.*
+inventory/*.local.json
+
+# --- Runtime state (keep dirs via .gitkeep) ---
+state/*
+logs/*
+!state/.gitkeep
+!logs/.gitkeep
 
 # --- Local config instances (templates stay public) ---
 config/cache-registry.yaml
@@ -27,7 +37,6 @@ config/secrets.yaml
 # --- Logs, temp, caches ---
 *.log
 *.tmp
-logs/
 tmp/
 temp/
 *.evtx

@@ -58,14 +58,22 @@ windows-environment-manager/
 ├── docs/
 │   ├── storage-and-application-management.md  # governing storage standard
 │   ├── sop-app-hygiene.md                     # portable SOP: app sprawl & cache governance
-│   └── tool-research.md                       # evaluated external tools & MCP candidates
-├── scripts/                # PowerShell 7 automation (read-only discovery first)
-│   └── Get-StorageAudit.ps1
+│   ├── tool-research.md                       # evaluated external tools & MCP candidates
+│   └── troubleshooting-dns-fakeip.md          # SOP: fake-IP DNS hijack diagnosis (IPv6 + apps)
+├── scripts/
+│   ├── audit/                 # read-only discovery (Get-StorageAudit.ps1)
+│   ├── cleanup/               # config-driven cleanup executors
+│   ├── restore/               # rollback / restore scripts
+│   └── lib/                   # shared PowerShell modules (.psm1)
 ├── config/
 │   └── cache-registry.example.yaml  # cache governance template (copy → local instance)
-├── reports/                # machine-local audit output (git-ignored)
-├── backups/                # machine-local backups (git-ignored)
-└── tests/                  # script validation
+├── inventory/                 # per-machine read-only inventory snapshots (git-ignored)
+├── tests/                     # Pester tests
+├── reports/                   # machine-local audit output (git-ignored)
+├── backup/                    # machine-local backups (git-ignored)
+├── state/                     # script run-state / cursors (git-ignored, .gitkeep kept)
+├── logs/                      # run logs, separate from reports (git-ignored, .gitkeep kept)
+└── quarantine/                # staged files pending deletion (git-ignored)
 ```
 
 ## Usage
@@ -74,7 +82,7 @@ Requires Windows 10/11 and PowerShell 7.
 
 ```powershell
 # Read-only audit of the current machine (no changes, no elevation required)
-pwsh ./scripts/Get-StorageAudit.ps1
+pwsh ./scripts/audit/Get-StorageAudit.ps1
 ```
 
 The report is written to `reports/` and stays on your machine. Copy `config/cache-registry.example.yaml` to `config/cache-registry.yaml` and classify your own machine's cache paths before considering any cleanup.
@@ -85,7 +93,7 @@ Discovery tooling v1 complete (storage audit + cache registry). Next: software s
 
 ## Roadmap
 
-- [x] Read-only audit toolkit (`scripts/Get-StorageAudit.ps1`)
+- [x] Read-only audit toolkit (`scripts/audit/Get-StorageAudit.ps1`)
 - [x] Cache governance SOP + registry template
 - [x] Tool research & license review (`docs/tool-research.md`)
 - [ ] Software storage inventory (per-app install/config/data/cache records)

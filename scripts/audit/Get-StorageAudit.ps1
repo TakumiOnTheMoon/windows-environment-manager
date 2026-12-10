@@ -11,11 +11,11 @@
 .PARAMETER ReportPath
     Where to write the markdown report. Default: reports/<timestamp>_STORAGE_AUDIT.md
 .EXAMPLE
-    pwsh ./scripts/Get-StorageAudit.ps1
+    pwsh ./scripts/audit/Get-StorageAudit.ps1
 #>
 [CmdletBinding()]
 param(
-    [string]$ReportPath = $(Join-Path $PSScriptRoot '..' 'reports' ("{0}_STORAGE_AUDIT.md" -f (Get-Date -Format 'yyyy-MM-dd_HHmm')))
+    [string]$ReportPath = $(Join-Path $PSScriptRoot '..' '..' 'reports' ("{0}_STORAGE_AUDIT.md" -f (Get-Date -Format 'yyyy-MM-dd_HHmm')))
 )
 
 $ErrorActionPreference = 'SilentlyContinue'
