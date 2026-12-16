@@ -61,10 +61,10 @@ windows-environment-manager/
 │   ├── tool-research.md                       # evaluated external tools & MCP candidates
 │   └── troubleshooting-dns-fakeip.md          # SOP: fake-IP DNS hijack diagnosis (IPv6 + apps)
 ├── scripts/
-│   ├── audit/                 # read-only discovery (Get-StorageAudit.ps1)
-│   ├── cleanup/               # config-driven cleanup executors
-│   ├── restore/               # rollback / restore scripts
-│   └── lib/                   # shared PowerShell modules (.psm1)
+│   ├── audit/                 # read-only discovery (Get-StorageAudit.ps1, Get-AppInventory.ps1)
+│   ├── cleanup/               # config-driven cleanup executors (Remove-AppClean.ps1)
+│   ├── restore/               # rollback / restore scripts (Restore-Quarantine.ps1)
+│   └── lib/                   # shared PowerShell modules (.psm1: AppLifecycle.psm1)
 ├── config/
 │   └── cache-registry.example.yaml  # cache governance template (copy → local instance)
 ├── inventory/                 # per-machine read-only inventory snapshots (git-ignored)
@@ -87,6 +87,24 @@ pwsh ./scripts/audit/Get-StorageAudit.ps1
 
 The report is written to `reports/` and stays on your machine. Copy `config/cache-registry.example.yaml` to `config/cache-registry.yaml` and classify your own machine's cache paths before considering any cleanup.
 
+Clean removal of a single application (read-only discovery → dry run → **approval** → execution):
+
+```powershell
+# 1. Read-only inventory of one app (install / config / data / startup / tasks / services)
+pwsh ./scripts/audit/Get-AppInventory.ps1 -Name "App Name"
+
+# 2. Preview the exact removal plan — no changes are made
+pwsh ./scripts/cleanup/Remove-AppClean.ps1 -Name "App Name"
+
+# 3. ONLY after explicit approval: official uninstaller + quarantine leftovers
+pwsh ./scripts/cleanup/Remove-AppClean.ps1 -Name "App Name" -Execute -Quiet -Elevate
+
+# 4. Roll back if needed
+pwsh ./scripts/restore/Restore-Quarantine.ps1 -Directory ./quarantine/<Item>
+```
+
+See `docs/clean-app-removal.md` for the full SOP, protected paths, and rollback rules.
+
 ## Current stage
 
 Discovery tooling v1 complete (storage audit + cache registry). Next: software storage dependency survey, mature-solution research write-ups, and target-architecture design. See the roadmap below.
@@ -96,6 +114,7 @@ Discovery tooling v1 complete (storage audit + cache registry). Next: software s
 - [x] Read-only audit toolkit (`scripts/audit/Get-StorageAudit.ps1`)
 - [x] Cache governance SOP + registry template
 - [x] Tool research & license review (`docs/tool-research.md`)
+- [x] Clean single-app removal toolkit (discovery → dry run → execute → quarantine → restore)
 - [ ] Software storage inventory (per-app install/config/data/cache records)
 - [ ] Elevated audit pass (ProgramData, nonstandard roots)
 - [ ] Target-architecture design templates (per-machine, evidence-based)
